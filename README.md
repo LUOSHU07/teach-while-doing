@@ -72,7 +72,3 @@ teach-while-doing/
 ## 教学法依据
 
 见 `references/pedagogy.md`：认知负荷理论、认知学徒制、生成性学习（Kapur 2008）、支架（Wood 1976）、刻意练习等。
-
-## License
-
-[MIT](LICENSE)
