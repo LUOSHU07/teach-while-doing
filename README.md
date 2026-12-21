@@ -45,7 +45,7 @@
 
 - `events/` 每个事件一个独立文件，天然无冲突。
 - `profile.md` / `glossary.md` 写前**必须加文件锁**（见 `scripts/lock.py`），否则会丢更新——压力测试实测并发读-改-写丢 87.5%、并发追加丢 25%，加锁后归零。
-- 改 skill 本体前核对 `skill-version.md` 哈希，改后更新。
+- 技能包本体（`SKILL.md`、`assets/`、`references/`）运行期只读，改进由维护者通过独立变更流程统一提交与分发。
 
 ## 目录结构
 
