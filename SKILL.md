@@ -54,6 +54,8 @@ description: "默认拉起（default-on）：除一次性问答、纯信息查�
 2. 环境变量 `TEACH_WHILE_DOING_DIR` 指定的目录（存在且可写时）；
 3. 以上都没有 → 默认当前工作区相对目录 `./学习系统/`（不存在则创建；无需任何外部配置即可独立工作）。
 
+可用 `scripts/paths.py` 解析路径并初始化骨架：`resolve_learning_system_dir()`、`ensure_learning_system()`。
+
 外部目录不可写时退回 `./学习系统/`，并在输出里说明。不得在读取输入数据前弹窗询问外部路径。默认只需 `skills.yaml`、`profile.md`、`events/`、`glossary.md` 四类文件，**不修改技能包本体**。
 - 首次运行且共享目录不存在时，自动创建最小骨架：`skills.yaml`（`skills:` 列表）、`events/`（空目录）、`profile.md`（标题与说明）、`glossary.md`（标题与学科章节）；已有文件不覆盖。任务开始时 `profile.md` 不存在则按「未验证」初学处理。
 - `skills.yaml` — 稳定技能 ID 与别名，解决「同一技能被写成不同名字」的漂移。

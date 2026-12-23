@@ -62,7 +62,8 @@ teach-while-doing/
 │   ├── pedagogy.md        # 教学法证据基础
 │   └── domains.md         # 辅助知识扩充 · 学科指南
 └── scripts/
-    └── lock.py            # 跨进程原子文件锁
+    ├── lock.py            # 跨进程原子文件锁
+    └── paths.py           # 学习系统路径解析与骨架初始化
 ```
 
 ## 快速开始
