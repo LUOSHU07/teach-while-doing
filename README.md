@@ -29,7 +29,7 @@
 
 ## 共享学习者画像
 
-单一事实来源 `<知识库>/learning-system/`：
+默认位置：当前工作区相对目录 `./学习系统/`，零配置即可用。若项目 `AGENTS.md` 明确指定共享目录（或设置环境变量 `TEACH_WHILE_DOING_DIR`）且目录可写，则使用该外部共享目录，让本机多个 Agent 共用同一份画像；不会因询问路径阻塞任务。
 
 | 文件 | 作用 |
 |---|---|
@@ -37,7 +37,8 @@
 | `events/` | 追加式事件日志（只增不改） |
 | `profile.md` | 画像（会话结束更新，须引用复现证据） |
 | `glossary.md` | 自扩增词汇库（查重后追加） |
-| `skill-version.md` | skill 本体版本登记 + 哈希 |
+
+技能包本体版本由维护者单独维护；运行中的 Agent 不写 `skill-version.md`、不修改技能包文件。
 
 ## 并发安全
 
@@ -51,6 +52,7 @@
 
 ```
 teach-while-doing/
+├── LICENSE                # MIT 开源许可证
 ├── SKILL.md               # skill 定义（触发条件、四步闭环、并发约定）
 ├── assets/
 │   ├── architecture.png   # 系统架构图
@@ -66,9 +68,13 @@ teach-while-doing/
 ## 快速开始
 
 1. 将 `SKILL.md` 连同 `assets/`、`references/`、`scripts/` 装入各 Agent 的 skill 目录。
-2. 在知识库中建立 `<知识库>/learning-system/` 作为共享画像。
+2. 默认无需配置：学习记录会写入当前工作区的 `./学习系统/`；如需跨 Agent 共享，在项目 AGENTS.md 指定共享目录或设置 `TEACH_WHILE_DOING_DIR`。
 3. 每个 Agent 写 `profile.md` / `glossary.md` 前，用 `scripts/lock.py` 加锁。
 
 ## 教学法依据
 
 见 `references/pedagogy.md`：认知负荷理论、认知学徒制、生成性学习（Kapur 2008）、支架（Wood 1976）、刻意练习等。
+
+## 许可
+
+本项目采用 MIT License，详见 `LICENSE`。
