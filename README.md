@@ -52,7 +52,7 @@
 
 ```
 teach-while-doing/
-├── LICENSE                # MIT 开源许可证
+├── LICENSE                # 木兰宽松许可证，第2版（Mulan PSL v2）
 ├── SKILL.md               # skill 定义（触发条件、四步闭环、并发约定）
 ├── assets/
 │   ├── architecture.png   # 系统架构图
@@ -77,4 +77,4 @@ teach-while-doing/
 
 ## 许可
 
-本项目采用 MIT License，详见 `LICENSE`。
+本项目采用木兰宽松许可证，第2版（Mulan PSL v2），详见 `LICENSE`。
