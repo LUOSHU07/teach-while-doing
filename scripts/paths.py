@@ -60,14 +60,19 @@ def ensure_learning_system(root: str | os.PathLike[str], create: bool = True) ->
         return root_p
     (root_p / "events").mkdir(parents=True, exist_ok=True)
     skeletons = {
-        "skills.yaml": "skills:\n",
+        "skills.yaml": "skills: []\n",
         "profile.md": "# 学习者画像（Learner Profile）\n\n> 由 events/ 汇总生成；任务开始读本文件定档，任务结束按复现结果更新。\n",
         "glossary.md": "# 共享词汇库（Glossary）\n\n",
     }
     for name, content in skeletons.items():
         fp = root_p / name
-        if not fp.exists():
-            fp.write_text(content, encoding="utf-8")
+        if fp.exists():
+            continue
+        try:
+            with open(fp, "x", encoding="utf-8", newline="\n") as f:
+                f.write(content)
+        except FileExistsError:
+            pass
     return root_p
 
 
